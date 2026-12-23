@@ -389,7 +389,7 @@ const want=fit.bot-fit.top,have=(minY+maxY)/2;camera.setViewOffset(W,H,0,(want-h
 function updCamera(real){if(override){override();return;}shakeA=Math.max(0,shakeA-real*3.2);zoom=Math.max(0,zoom-real*1.5);const k=opts.shake?shakeA*shakeA*.55:0,sw=G.mode==='title'?Math.sin(performance.now()*.00012)*.35:0;
 camera.position.set(camBase.x*Math.cos(sw)+camBase.z*Math.sin(sw)+rnd(-k,k),camBase.y+rnd(-k,k),camBase.z*Math.cos(sw)+rnd(-k,k));camLook.set(0,0,0);camera.lookAt(camLook);camera.fov=baseFov*(1-Math.min(1.6,zoom)*.075-(G.fever>0?.035:0));camera.updateProjectionMatrix();}
 
-let quality=0,pr=1,frameAvg=16.7,qTimer=0,fastTime=0;
+let quality=0,pr=1,frameAvg=16.7,qTimer=0,warm=3000;
 const QPR=[2,1.5,1.15,.85],QPL=[1,.7,.45,.28];
 function applySize(){if(capture){pr=1;const h=capture===1?1080:1920;renderer.setPixelRatio(1);renderer.setSize(1080,h,false);}else{pr=Math.min(window.devicePixelRatio||1,QPR[quality]);if(quality>0)pr=Math.min(pr,Math.max(.75,(window.devicePixelRatio||1)*[1,.85,.7,.6][quality]));renderer.setPixelRatio(pr);renderer.setSize(W,H,false);}pLimit=QPL[quality];sizeTargets(renderer.domElement.width,renderer.domElement.height);}
 function layout(){const vw=window.innerWidth,vh=window.innerHeight;if(capture){const r=capture===1?1:9/16;let w=vw,h=w/r;if(h>vh){h=vh;w=h*r;}W=Math.round(w);H=Math.round(h);}else{W=vw;H=vh;}
@@ -513,7 +513,7 @@ if(capture&&capHide>0){capHide-=dt0;if(capHide<=0)$('capBtn').classList.add('fai
 music();}
 let last=performance.now(),manual=false;
 function loop(now){requestAnimationFrame(loop);const ms=now-last;last=now;if(shooting||manual)return;frame(ms/1000);draw();
-if(ms<200&&!document.hidden){frameAvg+=(ms-frameAvg)*.05;qTimer+=ms;if(qTimer>2000){if(frameAvg>21&&quality<3){quality++;applySize();qTimer=0;fastTime=0;}else if(frameAvg<17.2&&quality>0){fastTime+=ms;if(fastTime>12000){quality--;applySize();qTimer=0;fastTime=0;}}else fastTime=0;}}}
+if(warm>0)warm-=ms;else if(ms<100&&!document.hidden){frameAvg+=(ms-frameAvg)*.05;qTimer+=ms;if(frameAvg>23&&quality<3){if(qTimer>2500){quality++;applySize();qTimer=0;frameAvg=16.7;}}else if(frameAvg<19&&quality>0){if(qTimer>5000){quality--;applySize();qTimer=0;}}else qTimer=0;}}
 window.__tc={G,ENEMIES,opts,state:()=>({mode:G.mode,screen:current,wave:G.wave,score:G.score,hp:G.hp,alive,best:G.best,gauge:G.gauge,fever:G.fever,charge:G.charge,capture,auto:G.auto,reel:G.reel,quality,aim:[aim.x,aim.z],W,H,cw:canvas.width,ch:canvas.height}),
 manual:v=>{manual=v;},step:(sec,dt=1/30)=>{for(let t=0;t<sec;t+=dt)frame(dt);},render:()=>draw(),
 project:(x,y,z)=>{V.set(x,y,z).project(camera);const r=canvas.getBoundingClientRect();return[r.left+(V.x+1)/2*r.width,r.top+(1-V.y)/2*r.height];}};
