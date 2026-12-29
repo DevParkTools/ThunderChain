@@ -26,7 +26,7 @@ for(let s=0;s<8;s++){const c=SCENES[s];clearAll();clearTrail();G.mode='shot';G.f
 override=()=>{const k=c.cam;camera.position.set(k[0],k[1],k[2]);camera.lookAt(k[3],k[4],k[5]);camera.fov=k[6];camera.aspect=1;camera.updateProjectionMatrix();};override();
 swarm(c.n,c.inner||4,14.5);if(c.boss)spawn(BOSSES[8],0,-9);for(const e of ENEMIES)if(e.on)e.vis=1;
 sim(.016,.016);if(c.strikes)for(const k of c.strikes)strike(k[0],k[1],k[2]);if(c.nova)nova();
-for(let t=0;t<c.t;t+=1/60){sim(1/60,0);updBolts(1/60);comp.uniforms.uHeat.value=.45;comp.uniforms.uFlash.value=0;comp.uniforms.uAb.value=.003;draw();}
+for(let t=0;t<c.t;t+=1/60){sim(1/60,0);updBolts(1/60);comp.uniforms.uHeat.value=.45;comp.uniforms.uFlash.value=0;draw();}
 draw();const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));shotBlobs.push(blob);const img=document.createElement('img');img.src=URL.createObjectURL(blob);img.alt='장면 '+(s+1);img.onclick=()=>download(blob,`mosquito_${s+1}.png`);grid.appendChild(img);await nextFrame();}
 override=null;wScale=1;clearAll();opts.sfx=prev.sound;opts.flash=prev.flash;opts.shake=prev.shake;opts.bloom=prev.bloom;quality=prev.q;bloomCleared=false;G.relics=prev.relics;G.run=prev.run;G.demoBuild=prev.build;recalc();setStage(prev.stage);Object.assign(G,{shield:prev.shield,timeLeft:prev.timeLeft,wave:prev.wave,score:prev.score,hp:prev.hp,best:prev.best,gauge:prev.gauge,fever:prev.fever,checkpoint:prev.cp,slot:prev.slot});G.auto=prev.auto;
 if(prev.mode==='title'||prev.mode==='hub'){G.mode=prev.mode;G.plain=true;swarm(60,6,15);G.plain=false;}else{G.mode=prev.mode==='play'?'pause':prev.mode;for(const k of keep){const e=spawn(k.d,k.x,k.z);if(e){e.hp=k.hp;e.max=k.max;if(k.d.boss)G.boss=e;}}}

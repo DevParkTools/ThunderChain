@@ -14,7 +14,7 @@ if(maxX-minX<=2*(1-fit.left-fit.right)&&maxY-minY<=2*(1-fit.top-fit.bot))hi=d;el
 camBase.set(0,Math.sin(pitch)*hi,Math.cos(pitch)*hi);camera.position.copy(camBase);camera.lookAt(0,0,0);camera.updateProjectionMatrix();camera.updateMatrixWorld();
 let minY=9,maxY=-9;for(let i=0;i<36;i++){const a=i/36*TAU;V.set(Math.cos(a)*rad,0,Math.sin(a)*rad).project(camera);minY=Math.min(minY,V.y);maxY=Math.max(maxY,V.y);V.set(Math.cos(a)*rad*.25,4.6,Math.sin(a)*rad*.25).project(camera);minY=Math.min(minY,V.y);maxY=Math.max(maxY,V.y);}
 const want=fit.bot-fit.top,have=(minY+maxY)/2;camera.setViewOffset(W,H,0,(want-have)*H/2,W,H);camera.far=hi+200;camera.updateProjectionMatrix();}
-function updCamera(real){if(override){override();return;}shakeA=Math.max(0,shakeA-real*3.2);zoom=Math.max(0,zoom-real*1.5);const k=opts.shake?shakeA*shakeA*.55:0,sw=G.mode==='title'?Math.sin(performance.now()*.00012)*.35:0;
+function updCamera(real){if(override){override();return;}shakeA=Math.max(0,shakeA-real*3.2);zoom=Math.max(0,zoom-real*1.5);const k=opts.shake?shakeA*shakeA*.18:0,sw=G.mode==='title'?Math.sin(performance.now()*.00012)*.35:0;
 camera.position.set(camBase.x*Math.cos(sw)+camBase.z*Math.sin(sw)+rnd(-k,k),camBase.y+rnd(-k,k),camBase.z*Math.cos(sw)+rnd(-k,k));camLook.set(0,0,0);camera.lookAt(camLook);camera.fov=baseFov*(1-Math.min(1.6,zoom)*.075-(G.fever>0?.035:0));camera.updateProjectionMatrix();}
 
 let quality=0,pr=1;

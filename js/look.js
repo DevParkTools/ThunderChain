@@ -9,21 +9,17 @@ for(let i=0;i<n.count;i++){tc.copy(lo).lerp(hi,THREE.MathUtils.clamp(n.getX(i)*-
 quilt.geometry.setAttribute('color',new THREE.BufferAttribute(cl,3));}
 quilt.position.set(0,0,-58);
 scene.add(quilt);
-let k=0,f=0;
+let f=0;
 return{
 burst(x,z,s){
-k=Math.max(k,Math.min(1,s*1.1));
 f=Math.max(f,Math.min(1,s));
 at.set(x,1.2,z);
-comp.uniforms.uRc.value.set(XS.sx/W,1-XS.sy/H);
 },
 step(dt){
-k*=Math.exp(-dt*5);
 f*=Math.exp(-dt*6);
 const lv=GFX.level();
-comp.uniforms.uRad.value=lv<2&&opts.shake?k:0;
 flare.mesh.visible=lv<2&&opts.flash&&f>.04;
-if(flare.mesh.visible){dir.copy(at).sub(camera.position).normalize();flare.mat.uniforms.uPow.value=f*.7;}
+if(flare.mesh.visible){dir.copy(at).sub(camera.position).normalize();flare.mat.uniforms.uPow.value=f*.35;}
 }
 };
 })();

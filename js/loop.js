@@ -20,7 +20,7 @@ if(ts){G.heat=Math.max(0,G.heat-dt0*45);}
 themeTo.copy(TIERS[G.fever>0?3:tierOf(G.heat)]);
 groundMat.uniforms.uDark.value+=((G.event===2&&G.mode==='play'?.72:0)-groundMat.uniforms.uDark.value)*Math.min(1,dt0*3);theme.lerp(themeTo,Math.min(1,dt0*7));
 groundMat.uniforms.uFever.value=G.fever>0?1:0;
-flashA=Math.max(0,flashA-dt0*2.6);comp.uniforms.uFlash.value=flashA*.55;comp.uniforms.uAb.value=shakeA*.006+(G.fever>0?.0025:0);comp.uniforms.uHeat.value=Math.min(1,G.heat/100+(G.fever>0?.55:0));
+flashA=Math.max(0,flashA-dt0*2.6);comp.uniforms.uFlash.value=flashA*.2;comp.uniforms.uHeat.value=Math.min(1,G.heat/100+(G.fever>0?.55:0));
 bright.uniforms.uDecay.value=Math.pow(slow>0?.88:.76,dt0*60);
 updCamera(dt0);Look.step(dt0);onFrame(dt0,dt0*ts);updBolts(dt0*(ts<.1?.15:ts<1?.55:ts||0));updOverlay(dt0);updHud();
 if(capture&&capHide>0){capHide-=dt0;if(capHide<=0)$('capBtn').classList.add('faint');}

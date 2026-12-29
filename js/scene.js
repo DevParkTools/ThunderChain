@@ -22,7 +22,7 @@ col+=uTheme*m*.04*(1.-smoothstep(14.,32.,r));
 col+=uTheme*line(r-15.5,.12)*.35;
 col+=uTheme*line(r-15.95,.22)*0.;
 col+=uTheme*line(r-3.+sin(a*6.+uTime)*.12,.08)*.6;
-col+=uTheme*pow(max(0.,sin(r*.9-uTime*(2.+uFever*5.))),18.)*(.05+uFever*.2)*(1.-smoothstep(10.,28.,r));
+col+=uTheme*pow(max(0.,sin(r*.9-uTime*2.)),18.)*.05*(1.-smoothstep(10.,28.,r));
 for(int i=0;i<8;i++){vec4 k=uRip[i];float t=k.z;if(t<1.){float d=length(p-k.xy);col+=uTheme*(line(d-t*k.w,.5)*(1.-t)*.9+exp(-d*d*.35)*(1.-t)*(1.-t)*.8);}}
 float d=length(p-uAim.xz);col+=vec3(.7,.9,1.)*(line(d-1.1,.09)+line(d-.25,.1))*uAim.y;
 gl_FragColor=vec4(col*(1.-uDark),1.);}`});
