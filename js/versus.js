@@ -20,3 +20,5 @@ Versus.setup({
   onExit: goTitle
 });
 Versus.button('big', '⚔️ 모기 잡기 대전', $('startBtn'));
+Versus.rotateTitle($('title'));
+Versus.rotateButton('mid', $('setFull'));

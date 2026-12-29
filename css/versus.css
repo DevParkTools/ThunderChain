@@ -10,3 +10,4 @@
 .versus #hudR,.versus #hudL,.versus #toast{visibility:hidden}
 #title #vsBtn{font-size:clamp(16px,4.4vw,22px)}
 @media (max-height:460px) and (orientation:landscape){#title #startBtn,#title #vsBtn{font-size:16px;padding:8px 14px;min-height:38px}#title .box{gap:4px}#title h1{font-size:min(8vw,17vh)!important}#title #oneBtn{padding-top:8px;padding-bottom:8px}#title .line button{padding:6px 10px;min-height:38px}}
+@media (orientation:portrait) and (pointer:coarse){#title h1{margin-top:30px}}
