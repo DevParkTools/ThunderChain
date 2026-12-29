@@ -17,6 +17,7 @@ DPSettings.setup({
   rows: [
     setRow('sound', 'range', '배경음', mosqOpt, 'bgm'),
     setRow('sound', 'range', '효과음', mosqOpt, 'sfx', { done: () => { initAudio(); sfxChime(0); } }),
+    setFlag('screen', '특수 효과', () => GFX, 'on', { hint: '꺼지면 화면이 단순해지고 배터리를 아낍니다' }),
     setFlag('screen', '화면 흔들림', mosqOpt, 'shake'),
     setFlag('screen', '데미지 숫자', mosqOpt, 'num'),
     setFlag('screen', '빛 번짐', mosqOpt, 'bloom'),
