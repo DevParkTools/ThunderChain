@@ -1,0 +1,12 @@
+#vsShield{position:fixed;inset:0;z-index:2147481000;display:none;touch-action:none}
+#vsShield.on{display:block}
+#vsLayer{position:fixed;inset:0;z-index:2147480000;pointer-events:none;overflow:hidden}
+.vsSplat{position:absolute;font-size:19vmin;line-height:1;animation:vsSplat 3.4s both}
+.vsSplat svg{width:1.7em;height:auto;display:block}
+@keyframes vsSplat{0%{opacity:0;transform:translate(-50%,-50%) rotate(var(--r)) scale(3)}8%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}70%{opacity:1;transform:translate(-50%,-50%) rotate(var(--r)) scale(1)}100%{opacity:0;transform:translate(-50%,30%) rotate(var(--r)) scale(.9)}}
+#vsExit{position:fixed;right:calc(env(safe-area-inset-right,0px) + 8px);top:calc(env(safe-area-inset-top,0px) + 5px);z-index:2147480500;display:none;min-width:40px;min-height:40px;margin:0;padding:0 10px;border:2px solid #fff8;border-radius:12px;background:#000a;color:#fff;font:700 15px/1 system-ui,sans-serif;box-shadow:none;cursor:pointer}
+.versus #vsExit{display:block}
+#vsExit.ask{background:#d3202e}
+.versus #hudR,.versus #hudL,.versus #toast{visibility:hidden}
+#title #vsBtn{font-size:clamp(16px,4.4vw,22px)}
+@media (max-height:460px) and (orientation:landscape){#title #startBtn,#title #vsBtn{font-size:16px;padding:8px 14px;min-height:38px}#title .box{gap:4px}#title h1{font-size:min(8vw,17vh)!important}#title #oneBtn{padding-top:8px;padding-bottom:8px}#title .line button{padding:6px 10px;min-height:38px}}

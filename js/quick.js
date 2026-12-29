@@ -1,0 +1,19 @@
+'use strict';
+function demo(){initAudio();G.slot=-1;PRO=newProfile();loadRun({run:'endless',wave:8,stage:0});G.demoBuild={chain:56,jump:.6,charge:.8,power:2,blast:1};recalc();G.plain=true;setAuto(true);G.mode='play';G.toSpawn=0;G.pending=.1;G.event=-1;swarm(160);show(null);autoT=0;feverT=9;layout();}
+const friend=Math.min(240,Math.max(0,parseInt(new URLSearchParams(location.search).get('c'),10)||0));
+let attractT=.4;
+function attract(dt){attractT-=dt;comboT=0;if(attractT>0)return;attractT=1.6;if(alive<90){G.plain=true;swarm(120,6,15);G.plain=false;}const e=densest();if(e)strike(e.x,e.z,45,true);}
+const grade=n=>n>=180?'⚡ 모기 멸종':n>=130?'🌩 단체 퇴장':n>=100?'🔥 꿀잠 예약':n>=60?'✨ 귀가 조용해짐':'🩸 헌혈 완료';
+function endOne(){G.one=null;$('one').classList.add('hidden');$('stage').classList.remove('one');}
+function oneTap(){initAudio();G.slot=-1;PRO=newProfile();loadRun({run:'endless',wave:1,stage:(Math.random()*10)|0});G.demoBuild={chain:232,jump:-.52,power:99};recalc();G.plain=true;setAuto(false);G.mode='play';G.toSpawn=0;G.event=-1;
+let total=0;const turn=Math.random()*TAU;
+for(let k=0;k<9&&total<230;k++){const size=Math.min(230-total,k===8?230-total:8+((Math.random()*34)|0)),a=turn+k*2.39996,r=5+Math.sqrt((k+.5)/9)*7.5,cx=Math.cos(a)*r,cz=Math.sin(a)*r,spread=.45*Math.sqrt(size);
+for(let i=0;i<size;i++){const q=spread*Math.sqrt((i+.5)/size),b=i*2.39996,e=spawn(DEFS[i%11===7?1:0],cx+Math.cos(b)*q,cz+Math.sin(b)*q);if(e){e.spd*=.3;e.vis=.6;total++;}}}
+G.one={t:7,n:0,total,shot:false,end:0,sec:0};show(null);$('stage').classList.add('one');$('one').classList.remove('hidden');layout();}
+function oneShot(x,z){const o=G.one;if(o.shot)return;const n=strike(x,z);if(!n)return;const c=CHAINS[(cHead+CHAINS.length-1)%CHAINS.length];o.shot=true;o.n=n;o.end=c.at[c.n-1]+1.4;slow=Math.min(.8,o.end);zoom=1;flash(.4);shake(.9);$('oneT').textContent='⚡';$('oneS').textContent='';}
+function oneTick(dt){const o=G.one;if(!o.shot){o.t-=dt;const sec=Math.max(0,Math.ceil(o.t));if(sec!==o.sec){o.sec=sec;$('oneT').textContent='탭은 단 한 번!';$('oneS').textContent=(friend?'친구 기록 '+friend+'마리 · ':'')+'⏲ '+sec+'초';}if(o.t<=0){const e=densest()||ENEMIES.find(v=>v.on);if(e)oneShot(e.x,e.z);}return;}o.end-=dt;if(o.end<=0)oneOver();}
+function oneOver(){const o=G.one;if(G.mode==='over')return;G.mode='over';overAt=performance.now();comboT=0;hideTexts();$('call').textContent='';const best=Math.max(store.get('one',0),o.n);store.set('one',best);$('one').classList.add('hidden');sfxBoom(1);onOver(false);makeCard();show('over');$('retryBtn').textContent='↻ 한 번 더';
+const need=friend&&o.n<=friend?friend-o.n+1:o.n<100?100-o.n:0;$('overInfo').textContent=grade(o.n)+' · '+o.n+'마리 · '+(need?'딱 '+need+'마리 모자라요':friend?'친구 기록 돌파!':'100마리 돌파!')+' · 내 최고 '+best;}
+async function shareOne(){const n=G.one.n,url=location.origin+location.pathname+'?c='+n,text='새벽 3시, 한 방에 모기 '+n+'마리. 당신은 몇 마리?';try{if(navigator.share){await navigator.share({title:'새벽 3시 모기 전쟁',text,url});return;}await navigator.clipboard.writeText(text+' '+url);toast('🔗 도전 링크를 복사했습니다');}catch(e){if(e.name!=='AbortError')toast('공유하지 못했어요');}}
+function reels(){initAudio();G.slot=-1;PRO=newProfile();loadRun({run:'endless',wave:8,stage:0});G.demoBuild={chain:96,jump:.72,power:2};recalc();G.plain=true;setAuto(true);G.mode='play';G.toSpawn=0;G.reel=1e-4;G.reelStep=0;G.event=-1;swarm(150,4,14.5);if(capture!==2)setCapture(2);else show(null);$('hook').classList.remove('hidden');layout();}
+function goTitle(){endOne();setAuto(false);popEl.classList.add('hidden');XS.party=0;G.reel=0;G.fever=0;record();G.mode='title';G.slot=-1;G.demoBuild=null;PRO=newProfile();$('hook').classList.add('hidden');if(capture)setCapture(0);clearAll();G.run='campaign';G.relics={};G.event=-1;recalc();setStage(0);G.plain=true;swarm(70,6,15);G.plain=false;show('title');layout();}
