@@ -13,7 +13,7 @@ let padA=false,padB=false,padX=false;
 function frame(elapsed){const dt0=Math.min(.05,elapsed);if(toastT>0){toastT-=dt0;if(toastT<=0)toastEl.style.opacity=0;}let ts=1;if(hitstop>0){hitstop-=dt0;ts=.06;}else if(slow>0){slow-=dt0;ts=.34;}
 if(G.mode==='pause'||G.mode==='up'||G.mode==='shot'||G.mode==='over')ts=G.mode==='over'?.3:0;if(Versus.held)ts=0;
 let kx=joyX,ky=joyY;if(keys.has('KeyA')||keys.has('ArrowLeft'))kx-=1;if(keys.has('KeyD')||keys.has('ArrowRight'))kx+=1;if(keys.has('KeyW')||keys.has('ArrowUp'))ky-=1;if(keys.has('KeyS')||keys.has('ArrowDown'))ky+=1;
-if(kx||ky){moveAim(kx*17*dt0,ky*17*dt0);aimShow=2;}padPoll(dt0);
+if(kx||ky){moveAim(kx*17*opts.sens*dt0,ky*17*opts.sens*dt0);aimShow=2;}padPoll(dt0);
 aimShow=Math.max(0,aimShow-dt0);groundMat.uniforms.uAim.value.set(aim.x,G.mode==='play'&&!capture&&!G.auto?Math.min(1,aimShow):0,aim.z);
 sim(dt0*ts,ts?dt0:0);
 if(ts){G.heat=Math.max(0,G.heat-dt0*45);}
@@ -25,6 +25,5 @@ bright.uniforms.uDecay.value=Math.pow(slow>0?.88:.76,dt0*60);
 updCamera(dt0);onFrame(dt0,dt0*ts);updBolts(dt0*(ts<.1?.15:ts<1?.55:ts||0));updOverlay(dt0);updHud();
 if(capture&&capHide>0){capHide-=dt0;if(capHide<=0)$('capBtn').classList.add('faint');}
 music();}
-let last=performance.now(),manual=false;
-function loop(now){requestAnimationFrame(loop);const ms=now-last;last=now;if(shooting||manual)return;frame(ms/1000);draw();
-if(warm>0)warm-=ms;else if(ms<100&&!document.hidden){frameAvg+=(ms-frameAvg)*.05;qTimer+=ms;if(frameAvg>23&&quality<3){if(qTimer>2500){quality++;applySize();qTimer=0;frameAvg=16.7;}}else if(frameAvg<19&&quality>0){if(qTimer>5000){quality--;applySize();qTimer=0;}}else qTimer=0;}}
+let last=performance.now(),manual=false,drawn=0;
+function loop(now){requestAnimationFrame(loop);const ms=now-last;last=now;if(shooting||manual)return;frame(ms/1000);if(current!=='title'||capture||drawn<4){drawn++;draw();}}

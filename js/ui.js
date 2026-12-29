@@ -6,10 +6,11 @@ else{G.reel=0;$('hook').classList.add('hidden');comboEl.classList.remove('low');
 $('hud').classList.toggle('hidden',!!v||G.mode==='title'||G.mode==='hub');$('ctrl').classList.toggle('hidden',!!v||G.mode!=='play');layout();}
 let current='title',beforeSet='title',setFrom='title';
 function hideTexts(){bannerT=0;comboT=0;bannerEl.style.opacity=0;comboEl.classList.add('hidden');}
-function show(id){current=id;if(id)hideTexts();for(const s of['title','slots','hub','up','over','settings','shots'])$(s).classList.toggle('hidden',s!==id);const inGame=G.mode!=='title'&&G.mode!=='hub'&&G.slot+1>=0&&!capture&&id!=='hub'&&id!=='slots'&&id!=='title';$('hud').classList.toggle('hidden',!inGame||id==='over');$('ctrl').classList.toggle('hidden',!inGame||!!id);joyReset();if(id){fitUI();requestAnimationFrame(fitUI);}}
-function openSettings(){if(current==='settings')return;beforeSet=current;setFrom=G.mode;if(G.mode==='play')G.mode='pause';show('settings');syncOpts();}
-function closeSettings(){if(setFrom==='play')G.mode='play';show(beforeSet);}
-function syncOpts(){for(const b of document.querySelectorAll('.opt'))b.querySelector('b').textContent=opts[b.dataset.opt]?'ON':'OFF';if(master)master.gain.value=opts.sound?.7:0;bloomCleared=false;}
+function show(id){current=id;if(id)hideTexts();for(const s of['title','slots','hub','up','over','shots'])$(s).classList.toggle('hidden',s!==id);const inGame=G.mode!=='title'&&G.mode!=='hub'&&G.slot+1>=0&&!capture&&id!=='hub'&&id!=='slots'&&id!=='title';$('hud').classList.toggle('hidden',!inGame||id==='over');$('ctrl').classList.toggle('hidden',!inGame||!!id);joyReset();if(id){fitUI();requestAnimationFrame(fitUI);}}
+function openSettings(){if(DPSettings.isOpen)return;beforeSet=current;setFrom=G.mode;if(G.mode==='play')G.mode='pause';joyReset();DPSettings.open();}
+function closeSettings(){DPSettings.close();}
+function leaveRun(){if(G.slot>=0){beforeSet=null;backToHub();}else goTitle();}
+function restartRun(){const run=G.run,st=G.stage;show(null);startRun(run,run==='campaign'?st:0);}
 function slotsView(){const l=$('slotList');l.innerHTML='';for(let i=0;i<3;i++){const has=store.get('slot'+i,null),d=has?loadProfile(i):null,row=document.createElement('div');row.className='slot';const b=document.createElement('button');b.className='main';b.innerHTML=d?`💾 ${i+1}<small>🗺 ${d.cleared}/10 · 💰 ${d.coins.toLocaleString()} · ⛓ 최고 ${d.best} · 🏆 ${Object.keys(d.ach).length}</small>`:`➕ ${i+1}<small>새 게임</small>`;b.onclick=()=>openSlot(i);row.appendChild(b);if(d){const x=document.createElement('button');x.className='del';x.textContent='🗑';let armed=false;x.onclick=()=>{if(armed){store.del('slot'+i);slotsView();}else{armed=true;x.textContent='❗';}};row.appendChild(x);}l.appendChild(row);}G.mode='title';show('slots');}
 let hubTab=0;
 const TABS=[['🗺','모험'],['🎒','장비'],['🛒','강화'],['📖','도감'],['🏆','업적'],['🎯','오늘'],['🎨','꾸미기']];

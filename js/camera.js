@@ -17,8 +17,8 @@ const want=fit.bot-fit.top,have=(minY+maxY)/2;camera.setViewOffset(W,H,0,(want-h
 function updCamera(real){if(override){override();return;}shakeA=Math.max(0,shakeA-real*3.2);zoom=Math.max(0,zoom-real*1.5);const k=opts.shake?shakeA*shakeA*.55:0,sw=G.mode==='title'?Math.sin(performance.now()*.00012)*.35:0;
 camera.position.set(camBase.x*Math.cos(sw)+camBase.z*Math.sin(sw)+rnd(-k,k),camBase.y+rnd(-k,k),camBase.z*Math.cos(sw)+rnd(-k,k));camLook.set(0,0,0);camera.lookAt(camLook);camera.fov=baseFov*(1-Math.min(1.6,zoom)*.075-(G.fever>0?.035:0));camera.updateProjectionMatrix();}
 
-let quality=0,pr=1,frameAvg=16.7,qTimer=0,warm=3000;
-const QPR=[2,1.5,1.15,.85],QPL=[1,.7,.45,.28];
-function applySize(){if(capture){pr=1;const h=capture===1?1080:1920;renderer.setPixelRatio(1);renderer.setSize(1080,h,false);}else{pr=Math.min(window.devicePixelRatio||1,QPR[quality]);if(quality>0)pr=Math.min(pr,Math.max(.75,(window.devicePixelRatio||1)*[1,.85,.7,.6][quality]));renderer.setPixelRatio(pr);renderer.setSize(W,H,false);}pLimit=QPL[quality];sizeTargets(renderer.domElement.width,renderer.domElement.height);}
+let quality=0,pr=1;
+const QPL=[1,.7,.45];
+function applySize(){if(capture){pr=1;const h=capture===1?1080:1920;renderer.setPixelRatio(1);renderer.setSize(1080,h,false);}else{pr=DPQuality.ratio;quality=fxTier();renderer.setPixelRatio(pr);renderer.setSize(W,H,false);}pLimit=QPL[quality];sizeTargets(renderer.domElement.width,renderer.domElement.height);}
 function layout(){const vw=window.innerWidth,vh=window.innerHeight;if(capture){const r=capture===1?1:9/16;let w=vw,h=w/r;if(h>vh){h=vh;w=h*r;}W=Math.round(w);H=Math.round(h);}else{W=vw;H=vh;}
 stage.style.width=W+'px';stage.style.height=H+'px';stage.style.left=((vw-W)>>1)+'px';stage.style.top=((vh-H)>>1)+'px';stage.style.setProperty('--sw',W+'px');applySize();fitCamera();moveAim(0,0);fitUI();}

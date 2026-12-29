@@ -88,21 +88,9 @@ const Versus = (() => {
     after.after(b);
     return b;
   };
-  let inner = null;
-  V.rotateButton = (cls, after, text) => {
-    if (!DPRotate.can || !after) return null;
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = cls;
-    b.textContent = text || '화면 회전';
-    b.addEventListener('click', DPRotate.toggle);
-    after.after(b);
-    inner = b;
-    return b;
-  };
   V.rotateTitle = (root) => DPRotate.button({
     css: 'left:8px;top:8px', z: 20,
-    when: () => !V.on && !V.mp.busy && !(inner && inner.getClientRects().length) && root.getClientRects().length > 0 && getComputedStyle(root).visibility !== 'hidden'
+    when: () => !V.on && !V.mp.busy && !DPSettings.isOpen && root.getClientRects().length > 0 && getComputedStyle(root).visibility !== 'hidden'
   });
   return V;
 })();

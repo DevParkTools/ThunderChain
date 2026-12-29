@@ -1,7 +1,9 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem('tc_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('tc_'+k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem('tc_'+k)}catch(e){}}};
-const opts=Object.assign({sound:true,bloom:true,shake:!matchMedia('(prefers-reduced-motion: reduce)').matches,flash:!matchMedia('(prefers-reduced-motion: reduce)').matches,music:true,vibe:true,num:true},store.get('opts',{}));
+const opts=Object.assign({sound:true,bloom:true,shake:!matchMedia('(prefers-reduced-motion: reduce)').matches,flash:!matchMedia('(prefers-reduced-motion: reduce)').matches,music:true,vibe:true,num:true,sens:1,size:1,alpha:1,lefty:false},store.get('opts',{}));
+if(opts.sfx===undefined)opts.sfx=opts.sound?1:0;
+if(opts.bgm===undefined)opts.bgm=opts.sound&&opts.music?1:0;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const TAU=Math.PI*2;

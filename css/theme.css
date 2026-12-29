@@ -14,3 +14,6 @@ h1,h2,.big,.mid,#oneBtn,.dare,#combo,#call,#banner,#one b,.mbox b,.tabs small,.c
 #combo small{letter-spacing:.1em}
 @media(max-height:480px){#title .box{gap:6px}#title h1{font-size:min(9vw,18vh)}}
 @media(orientation:landscape){#title .box{display:grid;grid-template-columns:1fr 1fr;max-width:1100px;column-gap:3vw;justify-items:center;align-content:center}#title .box>*{grid-column:2}#title .mbox{grid-column:1;grid-row:1/6;align-self:center;width:min(44vw,100vh)}#title h1{font-size:min(10vw,19vh)}}
+
+#ctrl{--bs:1;--bo:1}#joy,#acts{opacity:var(--bo);scale:var(--bs)}#joy{transform-origin:0 100%}#acts{transform-origin:100% 100%}#ctrl.lefty #joy{left:auto;right:calc(14px + var(--sr));transform-origin:100% 100%}#ctrl.lefty #acts{right:auto;left:calc(14px + var(--sl));transform-origin:0 100%;flex-direction:row-reverse}body.land #ctrl.lefty #acts{flex-direction:column}
+.tabs small,.card b,.lvl b,.slot .main{font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif!important;font-weight:800!important}

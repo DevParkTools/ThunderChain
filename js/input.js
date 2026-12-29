@@ -19,18 +19,15 @@ $('skillBtn').addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio(
 $('skillBtn').addEventListener('click',ev=>{if(ev.detail===0)useSkill();});
 for(const id of['zapBtn','ultBtn'])$(id).addEventListener('click',ev=>{if(ev.detail===0)(id==='zapBtn'?zapAim:ult)();});
 const on=(id,fn)=>$(id).addEventListener('click',ev=>{initAudio();fn(ev);ev.currentTarget&&ev.currentTarget.blur&&ev.currentTarget.blur();});
-on('startBtn',slotsView); on('hubBack',slotsView); on('hubSet',openSettings); on('slotBack',()=>show('title')); on('reelBtn',reels); on('oneBtn',oneTap); on('pgPrev',()=>{pg--;fitUI();}); on('pgNext',()=>{pg++;fitUI();}); $('shareImg').addEventListener('load',fitUI); $('shotGrid').addEventListener('load',fitUI,true); on('oneX',goTitle); if(friend)$('dare').textContent='친구는 한 방에 '+friend+'마리 잡았습니다'; on('demoBtn',demo); on('shotBtn',makeShots); on('titleSet',openSettings); on('setBtn',openSettings); on('setClose',closeSettings);
-on('setReel',()=>fromSettings(reels)); on('setShot',()=>fromSettings(makeShots)); on('setHome',()=>{if(G.slot>=0&&setFrom!=='hub'){beforeSet=null;backToHub();}else goTitle();});
+on('startBtn',slotsView); on('hubBack',slotsView); on('hubSet',openSettings); on('slotBack',()=>show('title')); on('reelBtn',reels); on('oneBtn',oneTap); on('pgPrev',()=>{pg--;fitUI();}); on('pgNext',()=>{pg++;fitUI();}); $('shareImg').addEventListener('load',fitUI); $('shotGrid').addEventListener('load',fitUI,true); on('oneX',goTitle); if(friend)$('dare').textContent='친구는 한 방에 '+friend+'마리 잡았습니다'; on('demoBtn',demo); on('shotBtn',makeShots); on('titleSet',openSettings); on('setBtn',openSettings);
 on('retryBtn',retry); on('overHome',()=>{if(G.slot>=0)backToHub();else goTitle();}); on('shareBtn',()=>{if(G.one){shareOne();return;}if(cardBlob)share([cardBlob],['mosquito_score.png']);});
 on('shotClose',closeShots); on('saveAll',()=>share(shotBlobs,shotBlobs.map((b,i)=>`mosquito_${i+1}.png`)));
 on('autoBtn',()=>{if(G.auto){setAuto(false);G.slot>=0?(loadRun(JSON.parse(G.checkpoint)),startWave()):goTitle();}else{if(G.mode==='play'){G.checkpoint=snapshot();save();}G.plain=false;setAuto(true);G.toSpawn=0;autoT=0;feverT=6;}});
-on('setSave',()=>exportSave()); on('setFull',()=>{const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen().catch(()=>toast('전체화면을 지원하지 않아요'));else toast('홈 화면에 추가하면 전체화면이 돼요');}); on('setRetry',()=>{if(setFrom!=='play'||!G.checkpoint||G.auto){toast('게임 중에만 쓸 수 있어요');return;}const run=G.run,st=G.stage;show(null);startRun(run,run==='campaign'?st:0);});
 on('camBtn',()=>setCapture(1));
 on('capBtn',()=>setCapture(capture===1?2:0));
 $('over').addEventListener('pointerdown',ev=>{if(!ev.target.closest('button,img'))retry();});
-for(const b of document.querySelectorAll('.opt'))b.addEventListener('click',()=>{initAudio();const k=b.dataset.opt;opts[k]=!opts[k];store.set('opts',opts);syncOpts();});
 addEventListener('keydown',ev=>{const k=ev.code;if(ev.repeat&&!k.startsWith('Arrow'))return;initAudio();
-if(k==='Escape'){if(current==='settings')closeSettings();else if(current==='shots')closeShots();else if(capture)setCapture(0);else if(current==='slots')show('title');else if(current==='hub')slotsView();else openSettings();return;}
+if(k==='Escape'){if(current==='shots')closeShots();else if(capture)setCapture(0);else if(current==='slots')show('title');else if(current==='hub')slotsView();else openSettings();return;}
 if(k==='KeyC'&&!current){setCapture((capture+1)%3);return;}
 if(k==='KeyP'&&!current){$('autoBtn').click();return;}
 if(current==='over'){if(k==='Space'||k==='Enter'||k==='KeyR'){ev.preventDefault();retry();}return;}

@@ -10,7 +10,7 @@ const quiet=()=>capture>0||shooting;
 function damageNumber(e,dmg,crit){if(!opts.num||quiet()||G.mode!=='play')return;if(!crit&&!e.d.boss&&(XS.numSkip++%4))return;const v=Math.max(1,Math.min(9999,Math.round(dmg*10)));const n=NUMS[nHead];nHead=(nHead+1)%NUMS.length;screenOf(e.x,1.4*e.size,e.z);n.x=XS.sx+rnd(-12,12);n.y=XS.sy;n.t=.7;n.c=crit?1:0;n.s=NSTR[v]||(NSTR[v]=String(v));}
 function coinBurst(x,z,n){if(quiet())return;screenOf(x,1,z);for(let i=0;i<n;i++){const c=COINS[cHd];cHd=(cHd+1)%COINS.length;c.x=XS.sx;c.y=XS.sy;c.vx=rnd(-260,260);c.vy=rnd(-420,-120);c.t=rnd(.8,1.15);}}
 function confetti(n){if(quiet())return;for(let i=0;i<n;i++){const c=CONF[fHead];fHead=(fHead+1)%CONF.length;const left=i&1;c.x=left?-10:W+10;c.y=rnd(H*.35,H*.85);c.vx=(left?1:-1)*rnd(W*.25,W*.9);c.vy=rnd(-H*.8,-H*.25);c.a=rnd(0,TAU);c.va=rnd(-9,9);c.t=rnd(1.3,2.4);c.c=i%CCOL.length;}}
-function drawFx(dt){const d=Math.min(1.5,window.devicePixelRatio||1);if(fxW!==W||fxH!==H||fxD!==d){fxW=W;fxH=H;fxD=d;fxc.width=Math.round(W*d);fxc.height=Math.round(H*d);}
+function drawFx(dt){const d=Math.min(2,window.devicePixelRatio||1);if(fxW!==W||fxH!==H||fxD!==d){fxW=W;fxH=H;fxD=d;fxc.width=Math.round(W*d);fxc.height=Math.round(H*d);}
 const lines=G.fever>0&&G.mode==='play'&&!quiet()&&opts.flash;let live=lines;
 for(const n of NUMS)if(n.t>0){live=true;break;}if(!live)for(const c of COINS)if(c.t>0){live=true;break;}if(!live)for(const c of CONF)if(c.t>0){live=true;break;}
 if(!live){if(fxDirty){fg.setTransform(1,0,0,1,0,0);fg.clearRect(0,0,fxc.width,fxc.height);fxDirty=false;}return;}
